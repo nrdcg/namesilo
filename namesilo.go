@@ -72,6 +72,11 @@ func (c *Client) do(ctx context.Context, name string, params, op any) error {
 
 	resp, err := c.HTTPClient.Do(req)
 	if err != nil {
+		uErr, ok := errors.AsType[*url.Error](err)
+		if ok {
+			return uErr.Err
+		}
+
 		return err
 	}
 
